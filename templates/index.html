@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Work Details Form</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Work details form</h1>
+      <p>Enter your details below and print them when you are ready.</p>
+
+      <form method="post" class="form-card">
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" placeholder="e.g. Alex" />
+
+        <label for="work_type">Work type</label>
+        <input id="work_type" name="work_type" type="text" placeholder="e.g. Full-time" />
+
+        <label for="salary">Salary</label>
+        <input id="salary" name="salary" type="number" min="0" step="0.01" placeholder="e.g. 50000" />
+
+        <div class="math-card">
+          <h2>Math challenge</h2>
+          <p>Choose an operation, enter two numbers, and confirm your answer.</p>
+          <div class="math-grid">
+            <label for="operation">Operation</label>
+            <select id="operation" name="operation">
+              <option value="add" {% if selected_operation == 'add' %}selected{% endif %}>Addition (+)</option>
+              <option value="subtract" {% if selected_operation == 'subtract' %}selected{% endif %}>Subtraction (-)</option>
+              <option value="multiply" {% if selected_operation == 'multiply' %}selected{% endif %}>Multiplication (×)</option>
+              <option value="divide" {% if selected_operation == 'divide' %}selected{% endif %}>Division (÷)</option>
+            </select>
+
+            <label for="number1">First number</label>
+            <input id="number1" name="number1" type="number" placeholder="e.g. 3" />
+
+            <label for="number2">Second number</label>
+            <input id="number2" name="number2" type="number" placeholder="e.g. 4" />
+
+            <label for="user_answer">Your answer</label>
+            <input id="user_answer" name="user_answer" type="number" placeholder="e.g. 7" />
+          </div>
+        </div>
+
+        <button type="submit">Submit details</button>
+      </form>
+
+      {% if display_name or work_type or salary or submitted_date or math_status %}
+      <div class="message">
+        <h2>Hello, {{ display_name }}!</h2>
+        <p><strong>Work type:</strong> {{ work_type }}</p>
+        <p><strong>Salary:</strong> {{ salary }}</p>
+        <p><strong>Date:</strong> {{ submitted_date }}</p>
+
+        {% if math_status %}
+        <div class="math-check {{ 'pass' if math_status == 'Pass' else 'fail' }}">
+          <p><strong>Math result:</strong> {{ math_status }}</p>
+          {% if math_result %}
+          <p>{{ math_result }}</p>
+          {% endif %}
+          <p>{{ math_feedback }}</p>
+        </div>
+        {% endif %}
+
+        <button class="print-button" type="button" onclick="window.print()">Print details</button>
+      </div>
+      {% endif %}
+    </main>
+  </body>
+</html>
