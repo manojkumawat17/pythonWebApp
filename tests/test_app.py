@@ -52,4 +52,5 @@ class AppTests(unittest.TestCase):
 
 if __name__ == "__main__":
     print("starting test_app.py")
+    
     unittest.main()
